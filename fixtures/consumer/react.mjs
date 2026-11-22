@@ -13,7 +13,7 @@ for (const name of ["window", "document", "navigator", "localStorage"]) {
 }
 const { createElement } = await import("react");
 const { renderToStaticMarkup } = await import("react-dom/server");
-const ui = await import("@foss-earth/ui/react");
+const ui = await import("@g-ai/3d-ui/react");
 const html = renderToStaticMarkup(createElement(ui.SectionsPanel, { sections: [{ id: "host-section", title: "Host", defaultOpen: true, render: () => "Host contribution" }], storage: null }));
 assert.match(html, /Host/);
 assert.equal(typeof ui.DockPanel, "function");

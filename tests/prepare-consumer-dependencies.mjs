@@ -134,7 +134,7 @@ for (const source of selected) {
 }
 const receipt = path.join(output, "dependencies.json");
 write("dependencies.json", JSON.stringify({ schemaVersion: 1, packages: records, planSha256: hash(planBytes), sourceInputsSha256: hash(inputBytes), inputOnly: true, completeClosure: false,
-  missingRequiredPackages: [{ name: "@foss-earth/ui", version: "0.1.0" }, plan.compiler],
+  missingRequiredPackages: [{ name: "@g-ai/3d-ui", version: "0.1.0" }, plan.compiler],
   qualification: "partial source-packed archive input preparation only; no admitted source/release lineage, complete closure or installed consumer result",
   limitations: ["Package identity/version and manifest stability are recorded; arbitrary source-file mutation during packing remains unqualified.", "The independent 47-package qualifier must validate exact archives, installed closure and public contracts."] }, null, 2) + "\n");
 process.stdout.write("Partial input-only consumer dependency manifest: " + receipt + "\n");

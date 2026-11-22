@@ -327,3 +327,13 @@ html[data-dock-layout="stacked"] .game-log__resize-height { display: inline; }
   max-height: min(65vh, 30rem);
   max-height: min(65dvh, 30rem);
 }
+
+/* Standalone centered placement for hosts without FOSS Earth's WindowOverlay layout manager. */
+.game-log[data-align="center"] {
+  left: var(--foss-log-center, 50%);
+  transform: translateX(-50%);
+  align-items: center;
+}
+.game-log[data-align="center"] .game-log__lines {
+  align-items: center;
+}

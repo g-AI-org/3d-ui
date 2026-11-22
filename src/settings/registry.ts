@@ -1001,11 +1001,12 @@ export function createSettingsRegistry(options: SettingsRegistryOptions = {}): S
     sourceUrl(id) {
       const spec = specs.get(id);
       if (!spec) return null;
-      const owned = /^@foss-earth\/([a-z0-9-]+)(?:\/(.+))?$/.exec(spec.source);
+      const owned = /^@(foss-earth|g-ai)\/([a-z0-9-]+)(?:\/(.+))?$/.exec(spec.source);
       if (owned) {
-        const rest = owned[2];
+        const org = owned[1] === "g-ai" ? "g-AI-org" : "foss-earth";
+        const rest = owned[3];
         const path = !rest ? "" : rest.startsWith("src/") ? rest : `src/${rest}.ts`;
-        return path ? `https://github.com/foss-earth/${owned[1]}/blob/main/${path}` : `https://github.com/foss-earth/${owned[1]}`;
+        return path ? `https://github.com/${org}/${owned[2]}/blob/main/${path}` : `https://github.com/${org}/${owned[2]}`;
       }
       let best: string | null = null;
       let length = -1;

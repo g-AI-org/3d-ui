@@ -20,12 +20,15 @@ export interface GameLogEntry {
   /** Omit for no bar, null when the total is unknown, else completion from 0 to 1. */
   progress?: number | null;
   actions?: readonly GameLogAction[];
+  /** When true on update(), refreshes text/actions in place without re-opening a minimized or faded line. */
+  silent?: boolean;
 }
 
 export interface GameLogLine {
   update(entry: GameLogEntry): void;
   focusAction(): void;
   remove(): void;
+  isRemoved?(): boolean;
 }
 
 export interface GameLog {
@@ -330,7 +333,7 @@ export function createGameLog(settings: SettingsRegistry, ports: GameLogPorts): 
     trash.setAttribute("aria-label", "Delete message");
     trash.title = "Delete message";
     trash.innerHTML = TRASH_ICON;
-    trash.addEventListener("click", () => removeRow(row));
+    trash.addEventListener("click", () => { removeRow(row); removed = true; });
     row.append(icon, text, value, trash, actions, bar);
 
     let content = "";
@@ -448,10 +451,12 @@ export function createGameLog(settings: SettingsRegistry, ports: GameLogPorts): 
       }));
       actions.hidden = actions.childElementCount === 0;
 
-      // A changed line is news again.
-      row.removeAttribute("data-expired");
-      setMinimized(false);
-      schedule(row);
+      // A changed line is news again unless the caller explicitly marks a background tick silent.
+      if (revision === 1 || !next.silent) {
+        row.removeAttribute("data-expired");
+        setMinimized(false);
+        schedule(row);
+      }
       syncPeek();
       syncScrollable();
     };
@@ -473,6 +478,7 @@ export function createGameLog(settings: SettingsRegistry, ports: GameLogPorts): 
       update,
       focusAction: () => { if (!destroyed && !removed && row.parentElement === lines) actions.querySelector("button")?.focus({ preventScroll: true }); },
       remove: () => { removeRow(row); removed = true; },
+      isRemoved: () => removed || row.parentElement !== lines,
     };
   };
 

@@ -1,6 +1,6 @@
-import { createKeptFilesClient, createPublishedVersionWatcher, askPublishedVersion, type KeptFilesClientOptions, type PublishedVersionWatchOptions, type PublishedVersionReadPorts } from "@foss-earth/ui/browser";
-import { appFiles, appFilesWorker, type KeptFilesProducerOptions, type KeptFilesWorkerResult } from "@foss-earth/ui/vite";
-import type { PublishedVersion, AppFilesStatus } from "@foss-earth/ui/diagnostics";
+import { createKeptFilesClient, createPublishedVersionWatcher, askPublishedVersion, type KeptFilesClientOptions, type PublishedVersionWatchOptions, type PublishedVersionReadPorts } from "@g-ai/3d-ui/browser";
+import { appFiles, appFilesWorker, type KeptFilesProducerOptions, type KeptFilesWorkerResult } from "@g-ai/3d-ui/vite";
+import type { PublishedVersion, AppFilesStatus } from "@g-ai/3d-ui/diagnostics";
 export function keeperContract(input: KeptFilesClientOptions) {
   const client = createKeptFilesClient(input);
   const status: Promise<AppFilesStatus> = client.status();

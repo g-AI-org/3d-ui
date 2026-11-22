@@ -51,7 +51,7 @@ function packagesLoadedBy(entry: string): Map<string, string[]> {
 // retains the no-globe diagnostic boundary with its actual public factory.
 const ENGINE = ["@babylonjs/core", "@babylonjs/loaders", "3d-tiles-renderer"];
 
-describe("@foss-earth/ui/diagnostics", () => {
+describe("@g-ai/3d-ui/diagnostics", () => {
   it("does not load the engine, so a page that shows no globe can import it", () => {
     expect(Object.keys(diagnostics)).toContain("createDiagnostics");
     const loaded = packagesLoadedBy(join("src", "diagnostics", "index.ts"));

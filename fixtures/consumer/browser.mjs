@@ -4,9 +4,9 @@ const dom = new JSDOM("<!doctype html><body></body>", { url: "https://host.test/
 const { window } = dom, { document } = window;
 for (const name of ["window", "document", "navigator", "HTMLElement", "HTMLInputElement", "Event", "MouseEvent", "KeyboardEvent", "Node", "MutationObserver"]) Object.defineProperty(globalThis, name, { configurable: true, value: name === "window" ? window : name === "document" ? document : window[name] });
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
-const ui = await import("@foss-earth/ui");
-const browser = await import("@foss-earth/ui/browser");
-const reactUi = await import("@foss-earth/ui/react");
+const ui = await import("@g-ai/3d-ui");
+const browser = await import("@g-ai/3d-ui/browser");
+const reactUi = await import("@g-ai/3d-ui/react");
 const { act, createElement } = await import("react");
 const { createRoot } = await import("react-dom/client");
 const cleanups = [], ticks = new Set(), timers = new Map();

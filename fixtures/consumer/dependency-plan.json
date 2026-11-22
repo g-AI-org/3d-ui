@@ -251,7 +251,7 @@
     "input": "UI_CONSUMER_ARCHIVES or --archives=<JSON>",
     "additionalRequiredPackages": [
       {
-        "name": "@foss-earth/ui",
+        "name": "@g-ai/3d-ui",
         "version": "0.1.0"
       },
       {

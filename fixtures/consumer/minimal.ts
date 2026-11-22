@@ -5,8 +5,8 @@ import {
   openOrSelectTabInWorkspace,
   type ParameterSpec,
   type WindowTabDefinition,
-} from "@foss-earth/ui";
-import { loadSavedWorkspace, saveWorkspace, readDeviceContext, type BrowserDeviceContextPorts } from "@foss-earth/ui/browser";
+} from "@g-ai/3d-ui";
+import { loadSavedWorkspace, saveWorkspace, readDeviceContext, type BrowserDeviceContextPorts } from "@g-ai/3d-ui/browser";
 const devicePorts: BrowserDeviceContextPorts = { navigator: null, window: null };
 readDeviceContext(devicePorts);
 
@@ -37,8 +37,8 @@ saveWorkspace(workspace, null);
 loadSavedWorkspace(new Set<Tab>(["settings", "host-panel"]), null);
 contributions.dispose();
 
-import { UI_PARAMETERS, THEME_LEGACY_MIGRATION, createSessionTrail, buildReport, createIssueDraft, resolveDockLayout, foldWorkspace, type ReportParts, type TrailEnvironment } from "@foss-earth/ui";
-import { createDial, wrapTurn, createGameLog, createThemeController, createSettingsView, createReportView, createAppFilesSection, createParameterSection, type GameLogPorts, type DialFrame } from "@foss-earth/ui/browser";
+import { UI_PARAMETERS, THEME_LEGACY_MIGRATION, createSessionTrail, buildReport, createIssueDraft, resolveDockLayout, foldWorkspace, type ReportParts, type TrailEnvironment } from "@g-ai/3d-ui";
+import { createDial, wrapTurn, createGameLog, createThemeController, createSettingsView, createReportView, createAppFilesSection, createParameterSection, type GameLogPorts, type DialFrame } from "@g-ai/3d-ui/browser";
 settings.register(UI_PARAMETERS); settings.migrateLegacy([THEME_LEGACY_MIGRATION]);
 function inspectTrail(environment: TrailEnvironment, parts: ReportParts) { const trail = createSessionTrail({ app: () => parts.appName, kept: () => false, limit: () => 80, environment }); trail.step("Host opened"); buildReport({ ...parts, steps: trail.steps() }); trail.dispose(); }
 function mountUi(document: Document, logPorts: GameLogPorts, frame: DialFrame) {
@@ -55,15 +55,15 @@ createIssueDraft({ repository: "owner/host", appName: "Host" }, { title: "Issue"
 resolveDockLayout({ availableWidth: 1200, primaryWidth: 320, secondaryWidth: 320, logWidth: null }); foldWorkspace(workspace); wrapTurn(1.25);
 void inspectTrail; void mountUi;
 
-import { trackViewportInsets, type ViewportInsetsView, type ViewportInsetPolicy } from "@foss-earth/ui/browser";
+import { trackViewportInsets, type ViewportInsetsView, type ViewportInsetPolicy } from "@g-ai/3d-ui/browser";
 function suppliedViewport(target: HTMLElement, view: ViewportInsetsView, policy: ViewportInsetPolicy) { return trackViewportInsets(target, view, policy); }
 void suppliedViewport;
 
-import type { MeshInspectorPanelPort as CoreMeshInspectorPort } from "@foss-earth/ui";
+import type { MeshInspectorPanelPort as CoreMeshInspectorPort } from "@g-ai/3d-ui";
 const coreInspector: CoreMeshInspectorPort = { getSnapshot: () => ({ roots: [], enabled: false, error: null }), subscribe: () => () => {}, setSelected() {}, selectAll() {} };
 void coreInspector;
 
-import { appendHostSections, createSectionsElement } from "@foss-earth/ui/browser";
+import { appendHostSections, createSectionsElement } from "@g-ai/3d-ui/browser";
 function suppliedSections(document: Document) {
   const refresh = { subscribe: (listener: () => void) => { void listener; return () => {}; } };
   const sections = createSectionsElement([{ id: "host", title: "Host", element: document.createElement("div") }], { document, storage: null });
@@ -74,10 +74,10 @@ void suppliedSections;
 
 // Resolve/type-check every pure advertised subpath as a public consumer too;
 // importing only the root barrel could conceal a broken subpath declaration.
-import * as settingsEntry from "@foss-earth/ui/settings";
-import * as windowingEntry from "@foss-earth/ui/windowing";
-import * as contributionsEntry from "@foss-earth/ui/contributions";
-import * as diagnosticsEntry from "@foss-earth/ui/diagnostics";
+import * as settingsEntry from "@g-ai/3d-ui/settings";
+import * as windowingEntry from "@g-ai/3d-ui/windowing";
+import * as contributionsEntry from "@g-ai/3d-ui/contributions";
+import * as diagnosticsEntry from "@g-ai/3d-ui/diagnostics";
 const registryEntry: typeof createSettingsRegistry = settingsEntry.createSettingsRegistry;
 const workspaceEntry: typeof createWindowWorkspaceState = windowingEntry.createWindowWorkspaceState;
 const contributionsEntryFactory: typeof createUiContributionRegistry = contributionsEntry.createUiContributionRegistry;

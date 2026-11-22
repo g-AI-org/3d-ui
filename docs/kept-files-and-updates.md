@@ -2,7 +2,7 @@
 
 Status: implemented shared source; new tests/consumers/builds are UNRUN.
 
-`@foss-earth/ui/browser` exports `createKeptFilesClient(KeptFilesClientOptions)`,
+`@g-ai/3d-ui/browser` exports `createKeptFilesClient(KeptFilesClientOptions)`,
 `askPublishedVersion(PublishedVersionReadPorts, options?)` and
 `createPublishedVersionWatcher(PublishedVersionWatchOptions)`. Core/browser
 imports construct no globe, viewer, scheduler, device or Dev session. UI borrows
@@ -29,7 +29,7 @@ policy; Campus uses an explicit reload action.
 
 ## Optional Node/Vite producer
 
-`@foss-earth/ui/vite` exports `APP_FILES_WORKER`,
+`@g-ai/3d-ui/vite` exports `APP_FILES_WORKER`,
 `appFilesWorker(names, KeptFilesProducerOptions)` and `appFiles(KeptFilesPlugin)`.
 This Node-only entry uses `node:fs`/`node:crypto`; it starts no worker/transport and
 imports no Vite runtime, Git checkout, About implementation or application roots.
@@ -62,7 +62,7 @@ transport/qualification must establish those pins. A later qualifier must bind
 its result to these same output bytes rather than relabel production as checked.
 
 ```ts
-import { appFiles } from "@foss-earth/ui/vite";
+import { appFiles } from "@g-ai/3d-ui/vite";
 const worker = appFiles({ base: "/", scope: "/", workerFile: "foss-earth-sw.js",
   cacheNamespace: deploymentCacheNamespace, identity: deploymentIdentity,
   retention: "retain-older", extraFiles: threeCurrentSceneArtifactPins,

@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 // Qualification consumes externally prepared archives. It never packs this
 // checkout or resolves a compiler/dependency from an ancestor installation.
 const root = realpathSync(fileURLToPath(new URL("../", import.meta.url)));
-const owner = "@foss-earth/ui", ownerVersion = "0.1.0";
+const owner = "@g-ai/3d-ui", ownerVersion = "0.1.0";
 const args = process.argv.slice(2);
 let closureName = process.env.UI_CONSUMER_ARCHIVES;
 for (let index = 0; index < args.length; index += 1) {
@@ -154,7 +154,7 @@ for (const [label, filename] of [["outside-file", "negative.ts"], ["ancestor-pac
 }
 run("react-ssr", process.execPath, ["--import", "./guard.mjs", "react.mjs"]);
 run("browser-mechanisms", process.execPath, ["--import", "./guard.mjs", "browser.mjs"]);
-const packageRoot = path.join(workspace, "node_modules", "@foss-earth", "ui"), packageRootReal = realpathSync(packageRoot) + path.sep;
+const packageRoot = path.join(workspace, "node_modules", "@g-ai", "3d-ui"), packageRootReal = realpathSync(packageRoot) + path.sep;
 const manifest = JSON.parse(readFileSync(path.join(packageRoot, "package.json"), "utf8"));
 assert.equal(manifest.name, owner); assert.equal(manifest.version, ownerVersion);
 assert.deepEqual(manifest.exports, sourceManifest.exports, "Qualify the current advertised public module/asset map, not an older export subset.");

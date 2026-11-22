@@ -586,11 +586,11 @@ describe("settings registry", () => {
     const settings = createSettingsRegistry({ storage: null, sourceBase: "https://github.com/foss-earth/app/blob/main/" });
     settings.register([
       { ...budget, id: "test.host", source: "src/app/createGlobeApp.ts" },
-      { ...budget, id: "test.theme", source: "@foss-earth/ui/src/browser/theme.ts" },
+      { ...budget, id: "test.theme", source: "@g-ai/3d-ui/src/browser/theme.ts" },
       { ...budget, id: "test.scenes", source: "@foss-earth/scenes/browser" },
     ]);
     expect(settings.sourceUrl("test.host")).toBe("https://github.com/foss-earth/app/blob/main/src/app/createGlobeApp.ts");
-    expect(settings.sourceUrl("test.theme")).toBe("https://github.com/foss-earth/ui/blob/main/src/browser/theme.ts");
+    expect(settings.sourceUrl("test.theme")).toBe("https://github.com/g-AI-org/3d-ui/blob/main/src/browser/theme.ts");
     expect(settings.sourceUrl("test.scenes")).toBe("https://github.com/foss-earth/scenes/blob/main/src/browser.ts");
   });
 

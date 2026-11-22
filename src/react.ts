@@ -10,3 +10,4 @@ export * from "./shell/WindowOverlay.js";
 export * from "./shell/MeshInspectorPanel.js";
 export * from "./shell/meshInspectorPorts.js";
 export * from "./shell/reactControls.js";
+export * from "./shell/GameLogOverlay.js";

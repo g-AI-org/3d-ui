@@ -12,7 +12,7 @@ Original single-document assertion bodies are retained with fixtures that pass t
 
 The original application and public routes remain live. Their temporary compatibility facade must bind its existing application Document explicitly when it adopts this source; no old caller is retired now. Earth alone integrates that facade. Flight and Campus own their corresponding composition. Source/API mismatch, actual installed runtime/declaration/CSS consumers, shared attribution and final public source/archive pins remain release blockers.
 
-`readDeviceContext` is exported from `@foss-earth/ui/browser` and requires
+`readDeviceContext` is exported from `@g-ai/3d-ui/browser` and requires
 `{ navigator, window }` reports supplied by the host; each may be null when
 unavailable. Its original pixel ratio, core, reported memory and touch defaults
 are retained. The old application facade must bind its own browser objects.
