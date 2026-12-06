@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
 import { initializePageTheme, SHARED_THEME_STORAGE_KEY } from "../assets/theme-page.js";
-import { createSettingsRegistry } from "../src/settings/registry.js";
+import { createSettingsRegistry } from "@g-ai/ui/settings";
 import { UI_PARAMETERS } from "../src/settings/uiParameters.js";
 import { createThemeController } from "../src/browser/theme.js";
 

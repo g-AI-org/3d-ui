@@ -1,4 +1,4 @@
-import type { SettingsRegistry } from "../settings/registry.js";
+import type { SettingsRegistry } from "@g-ai/ui/settings";
 import { fitLogResize, LOG_DOCK_GAP } from "./fitLogResize.js";
 import { GAME_LOG_LINE_MS, GAME_LOG_MAX_LINES } from "./gameLogDefaults.js";
 

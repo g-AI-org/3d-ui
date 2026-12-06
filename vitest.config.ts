@@ -11,4 +11,6 @@ export default defineConfig({
     forceRerunTriggers: [...configDefaults.forceRerunTriggers, "**/fixtures/**", "**/tests/package-consumer.mjs", "**/tests/prepare-consumer-dependencies.mjs", "**/src/diagnostics/**", "**/src/settings/**", "**/src/log/**", "**/package.json", "**/package-lock.json", "**/vitest.config.*"],
   },
   oxc: { jsx: { runtime: "automatic" } },
+  // A linked @g-ai/ui checkout has its own React; its components must use this one.
+  resolve: { dedupe: ["react", "react-dom"] },
 });

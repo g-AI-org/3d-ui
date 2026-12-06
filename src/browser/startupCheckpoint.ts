@@ -1,7 +1,7 @@
 import { createStartupCheckpointStore, type StartupCheckpointStore, type StartupCheckpointRecord } from "../diagnostics/startupCheckpoint.js";
 import { redactIssueReport } from "../diagnostics/issueReport.js";
 import { reportSecrets } from "../diagnostics/settingsReport.js";
-import type { SettingsRegistry } from "../settings/registry.js";
+import type { SettingsRegistry } from "@g-ai/ui/settings";
 
 type StartupWindow = Window & { __fossEarthStartup?: StartupCheckpointStore };
 export function browserStartupEnvironment() {

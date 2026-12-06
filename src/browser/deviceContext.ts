@@ -1,4 +1,4 @@
-import type { DeviceContext } from "../settings/types.js";
+import type { DeviceContext } from "@g-ai/ui/settings";
 
 export interface BrowserDeviceContextPorts {
   /** Browser reports from the host's own view; null means not reported. */

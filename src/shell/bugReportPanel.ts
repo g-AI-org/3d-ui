@@ -1,9 +1,9 @@
 import { createIssueDraft, issueReportAttachment, issueReportFilename, redactIssueReport, validateIssueReporterConfig, type IssueReporterConfig } from "../diagnostics/issueReport.js";
 import { createIssueReportView } from "../diagnostics/issueReportView.js";
 import type { DiagnosticsSource } from "./diagnosticsSection.js";
-import { createExternalLinkIcon } from "./externalLinkIcon.js";
-import { createHelpTooltip } from "./helpTooltip.js";
-import { createIconButton, setIconButtonLabel } from "./iconButton.js";
+import { createExternalLinkIcon } from "@g-ai/ui/controls";
+import { createHelpTooltip } from "@g-ai/ui/controls";
+import { createIconButton, setIconButtonLabel } from "@g-ai/ui/controls";
 
 export interface BugReportPanelHandle {
   element: HTMLElement;

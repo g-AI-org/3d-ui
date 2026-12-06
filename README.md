@@ -14,28 +14,34 @@ for FOSS Earth hosts. The package is host-driven: a host injects its settings
 registry, storage, DOM document, timers and ports. UI contains no Earth or flight
 feature catalogue, no renderer and no application singleton.
 
-It provides the settings registry and parameter widgets, window and tab workspace
-state, a contribution registry with context-based mounting, the game log,
-diagnostics and bug-report views, a cyclic dial, theme control, a window overlay
-and a mesh inspector panel.
+It provides window and tab workspace state, a contribution registry with
+context-based mounting, the game log, diagnostics and bug-report views, theme
+control, a window overlay and a mesh inspector panel.
+
+The settings registry and the controls (fields, sliders, choices, switches, `?`
+help, reset badges, parameter sections, the dial) live in
+[`@g-ai/ui`](../ui), a required peer dependency with no 3D or window code. The
+entries below re-export it, so existing imports keep working; an app without 3D
+imports `@g-ai/ui` alone. Its [UI rules](../ui/docs/ui-rules.md) are the one home
+of the rules for those controls.
 
 ## Public exports
 
 | Entry | Contents |
 | --- | --- |
 | `@g-ai/3d-ui` | Pure settings, window state/context/serialization, contributions, diagnostics, and log sizing/defaults/types. |
-| `@g-ai/3d-ui/settings` | Registry, parameter, value, preset and migration APIs; `UI_PARAMETERS` and `THEME_LEGACY_MIGRATION`. |
+| `@g-ai/3d-ui/settings` | `@g-ai/ui/settings` (registry, parameter, value, preset and migration APIs), plus `UI_PARAMETERS` and `THEME_LEGACY_MIGRATION`. |
 | `@g-ai/3d-ui/windowing` | Slot, workspace and tab actions, tab availability and conflicts, context hide/restore, panel/viewport/dock allocation, compact fold/restore, record parsing and structural overlay ports. |
 | `@g-ai/3d-ui/contributions` | `createUiContributionRegistry` and the typed host, contribution and lifecycle contracts. |
 | `@g-ai/3d-ui/diagnostics` | Issue drafts and redaction, error and console capture, report construction, session trail, settings-report redaction, published-version and AppFiles contracts, and the injected diagnostics lifecycle. |
-| `@g-ai/3d-ui/browser` | Storage and widgets; `createDial`, `wrapTurn` and the `Dial*` types; log, theme, Diagnostics, Bug report, Settings and report views; AppFiles status; clipboard, download, geometry and layout adapters; `trackViewportInsets`; browser-data review (`createBrowserDataPanel`, `markBrowserAppReady`, `reportBrowserAppFailure`, `isBrowserRecoveryPage`). |
-| `@g-ai/3d-ui/react` | Generic windows, tabs, `SectionsPanel`, `AdoptedElement`, `WindowOverlay`, `WindowOverlayProps` and the event-driven `MeshInspectorPanel`. Needs the host's React and React DOM. |
-| `@g-ai/3d-ui/styles.css`, `windowing.css`, `dial.css`, `log.css`, `status.css`, `mesh-inspector.css` | Generic CSS. `styles.css` imports the dial, log, status and cache-section styles. |
+| `@g-ai/3d-ui/browser` | `@g-ai/ui/controls` (storage, widgets, `createDial`, `wrapTurn` and the `Dial*` types); log, theme, Diagnostics, Bug report, Settings and report views; AppFiles status; clipboard, download, geometry and layout adapters; `trackViewportInsets`; browser-data review (`createBrowserDataPanel`, `markBrowserAppReady`, `reportBrowserAppFailure`, `isBrowserRecoveryPage`). |
+| `@g-ai/3d-ui/react` | Generic windows, tabs, `@g-ai/ui/react` (`SectionsPanel`, `AdoptedElement`, React controls), `WindowOverlay`, `WindowOverlayProps` and the event-driven `MeshInspectorPanel`. Needs the host's React and React DOM. |
+| `@g-ai/3d-ui/styles.css`, `windowing.css`, `dial.css`, `log.css`, `status.css`, `mesh-inspector.css` | Generic CSS. `styles.css` imports `@g-ai/ui/styles.css` (controls and dial) and the log, status and cache-section styles; `dial.css` forwards to `@g-ai/ui/dial.css`. |
 | `@g-ai/3d-ui/vite` | Vite helpers: kept app files, and `browserRecovery({ appId })` for the inline browser-data review. |
 
 All entries ship ESM JavaScript and TypeScript declarations under `dist/`. The
-core entries have no runtime dependencies and no React, renderer or DOM
-initialization. `URLSearchParams` is only a type in the settings API; callers pass
+core entries' only runtime dependency is the `@g-ai/ui` peer, and they have no
+React, renderer or DOM initialization. `URLSearchParams` is only a type in the settings API; callers pass
 the query explicitly. The browser entry reads browser storage only when an adapter
 is called without an explicit storage argument, and it can be imported without
 browser globals. React is an optional peer, needed only for the `react` entry.
@@ -259,8 +265,9 @@ the web's globe icon, which a globe application cannot use for a photograph.
 
 ## Development
 
-UI has no `@foss-earth/*` dependencies, so its own scripts work from a plain
-checkout. Libraries are usually developed through the app, which uses them from
+UI has no `@foss-earth/*` dependencies. It links a `@g-ai/ui` checkout beside it
+(`../ui`) as a development dependency and reads that package's built `dist/`, so
+run `npm install && npm run build` in `../ui` first. Libraries are usually developed through the app, which uses them from
 their checkouts (see [app, Local source](https://github.com/foss-earth/app#local-source)).
 
 ```sh

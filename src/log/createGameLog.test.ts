@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createBrowserClipboard } from "../browser/clipboard.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { createSettingsRegistry } from "../settings/registry.js";
+import { createSettingsRegistry } from "@g-ai/ui/settings";
 import { UI_PARAMETERS as INTERFACE_PARAMETERS } from "../settings/uiParameters.js";
 import { createGameLog as createInjectedGameLog, GAME_LOG_FADE_MS, GAME_LOG_LINE_MS, GAME_LOG_SIZE_EVENT, type GameLog, type GameLogSizeChange } from "./createGameLog.js";
 

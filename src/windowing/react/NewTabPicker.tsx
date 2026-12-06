@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { ChoiceTrack } from "../../shell/reactControls.js";
+import { ChoiceTrack } from "@g-ai/ui/react";
 import { TAB_PICKER_CHOICES, TAB_PICKER_ID } from "../../settings/uiParameters.js";
 import type { WindowSearchEntry, WindowTabDefinition } from "../core/types.js";
 

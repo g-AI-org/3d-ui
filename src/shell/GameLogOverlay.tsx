@@ -8,7 +8,7 @@ import {
   type GameLogLine,
   type GameLogSizeChange,
 } from "../log/createGameLog.js";
-import type { SettingsRegistry } from "../settings/registry.js";
+import type { SettingsRegistry } from "@g-ai/ui/settings";
 
 export interface GameLogController {
   print(entry: GameLogEntry): GameLogLine;

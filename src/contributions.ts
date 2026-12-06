@@ -1,4 +1,4 @@
-import type { SettingsRegistry } from "./settings/registry.js";
+import type { SettingsRegistry } from "@g-ai/ui/settings";
 
 /** The host owns one settings registry and every concrete command/observation. */
 export interface UiContributionHost<Ports> {

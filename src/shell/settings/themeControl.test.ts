@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from "vitest";
 import { UI_PARAMETERS as INTERFACE_PARAMETERS } from "../../settings/uiParameters.js";
-import { createSettingsRegistry } from "../../settings/registry.js";
-import { createParameterSection as createInjectedParameterSection, type ParameterSectionOptions } from "./parameterSection.js";
+import { createSettingsRegistry } from "@g-ai/ui/settings";
+import { createParameterSection as createInjectedParameterSection, type ParameterSectionOptions } from "@g-ai/ui/controls";
 import { createThemeControl } from "./themeControl.js";
 
 import { testReadingRefresh } from "../../../tests/fixtures/readingRefresh.js";

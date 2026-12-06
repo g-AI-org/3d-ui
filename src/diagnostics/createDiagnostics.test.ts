@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { createDiagnostics, type DiagnosticsRuntime } from "./createDiagnostics.js";
-import { createSettingsRegistry } from "../settings/registry.js";
+import { createSettingsRegistry } from "@g-ai/ui/settings";
 import { UI_PARAMETERS } from "../settings/uiParameters.js";
 import type { GameLog, GameLogEntry } from "../log/createGameLog.js";
 import { splitIssueReport } from "./issueReport.js";

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createSettingsRegistry } from "../settings/registry.js";
+import { createSettingsRegistry } from "@g-ai/ui/settings";
 import { UI_PARAMETERS, THEME_LEGACY_MIGRATION } from "../settings/uiParameters.js";
 import { createThemeController, setUiThemePreset, SHARED_THEME_STORAGE_KEY, type ThemeMediaQuery } from "./theme.js";
 

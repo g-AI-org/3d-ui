@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { installEarlyStartupCheckpoint, readStartupCheckpoints } from "../diagnostics/startupCheckpoint.js";
 import { UI_PARAMETERS } from "../settings/uiParameters.js";
-import { createSettingsRegistry } from "../settings/registry.js";
+import { createSettingsRegistry } from "@g-ai/ui/settings";
 import { startBrowserStartupCheckpoint, browserStartupEnvironment } from "./startupCheckpoint.js";
 beforeEach(() => {
   const data = new Map<string, string>();

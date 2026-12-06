@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useSyncExternalStore, type ReactNode } from "react";
 import { WindowOverlay, type WindowOverlayHandle } from "../../src/shell/WindowOverlay.js";
-import { AdoptedElement } from "../../src/shell/AdoptedElement.js";
-import { SectionsPanel, type PanelSection } from "../../src/shell/SectionsPanel.js";
+import { AdoptedElement } from "@g-ai/ui/react";
+import { SectionsPanel, type PanelSection } from "@g-ai/ui/react";
 import { browserOverlayGeometry, browserOverlayLayout } from "../../src/browser/overlay.js";
 import { GAME_LOG_SIZE_EVENT, type GameLogSizeChange } from "../../src/log/createGameLog.js";
 import type { WindowTabDefinition } from "../../src/windowing/core/types.js";

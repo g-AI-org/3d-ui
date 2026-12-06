@@ -3,7 +3,7 @@ import { openOrSelectTabInWorkspace, closeTabInWorkspace, placeTabInWorkspace, s
 import { WorkspaceDockSlot } from "../windowing/react/WorkspaceDockSlot.js";
 import { useWindowWorkspace } from "../windowing/react/useWindowWorkspace.js";
 import type { WindowSearchEntry, WindowTabDefinition, WindowWorkspaceState, WindowSlotId } from "../windowing/core/types.js";
-import type { SettingsStorage } from "../settings/registry.js";
+import type { SettingsStorage } from "@g-ai/ui/settings";
 import { loadSavedWorkspace, saveWorkspace } from "../browser/workspace.js";
 import { browserOverlayGeometry, lowestSplitBand, publishSplitBand } from "../browser/overlay.js";
 import { resolveDockLayout, type DockLayoutMode, type DockResizePriority, type DockSide, type ToolbarEdgeChoice, type WorldEdges, type WorldPresentationChoice } from "./dockLayout.js";

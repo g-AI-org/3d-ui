@@ -1,4 +1,4 @@
-import type { ParameterSectionOptions } from "../../src/shell/settings/parameterSection.js";
+import type { ParameterSectionOptions } from "@g-ai/ui/controls";
 /** The test host owns one clock shared by its sections; production widgets own none. */
 export function testReadingRefresh(): ParameterSectionOptions["refresh"] & { dispose(): void } {
   const listeners = new Set<() => void>();

@@ -1,5 +1,5 @@
-import type { SettingsRegistry } from "../settings/registry.js";
-import type { SettingsStorage } from "../settings/registry.js";
+import type { SettingsRegistry } from "@g-ai/ui/settings";
+import type { SettingsStorage } from "@g-ai/ui/settings";
 
 export type GlobeTheme = "light" | "dark";
 export type UiThemePreset = "earth" | "umn";

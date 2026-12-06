@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createSettingsRegistry } from "../src/settings/registry.js";
+import { createSettingsRegistry } from "@g-ai/ui/settings";
 import { createDial, createHelpTooltip, createParameterSection, createSectionsElement, createSettingsTransfer, PANEL_SECTIONS_OPEN_STORAGE_KEY, type ParameterSectionOptions } from "../src/browser/index.js";
 
 afterEach(() => { vi.unstubAllGlobals(); document.body.replaceChildren(); });

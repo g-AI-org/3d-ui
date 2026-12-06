@@ -1,5 +1,5 @@
-import type { SettingsRegistry } from "../../settings/registry.js";
-import { createParameterControl, type ParameterControlHandle } from "./controls.js";
+import type { SettingsRegistry } from "@g-ai/ui/settings";
+import { createParameterControl, type ParameterControlHandle } from "@g-ai/ui/controls";
 
 const THEME_ID = "interface.theme";
 

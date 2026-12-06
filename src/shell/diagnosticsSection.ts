@@ -1,8 +1,8 @@
 import { createIssueReportView } from "../diagnostics/issueReportView.js";
 import { redactIssueReport, type IssueFile } from "../diagnostics/issueReport.js";
 import { describePreviousVisit, type PreviousVisit } from "../diagnostics/sessionTrail.js";
-import { createExternalLinkIcon } from "./externalLinkIcon.js";
-import { createHelpTooltip } from "./helpTooltip.js";
+import { createExternalLinkIcon } from "@g-ai/ui/controls";
+import { createHelpTooltip } from "@g-ai/ui/controls";
 
 export interface DiagnosticsSectionHandle {
   element: HTMLElement;

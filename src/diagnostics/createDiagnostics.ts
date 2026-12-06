@@ -1,6 +1,6 @@
-import type { SettingsRegistry } from "../settings/registry.js";
-import type { ParameterValue } from "../settings/types.js";
-import { copyValue, formatValue, sameValue } from "../settings/values.js";
+import type { SettingsRegistry } from "@g-ai/ui/settings";
+import type { ParameterValue } from "@g-ai/ui/settings";
+import { copyValue, formatValue, sameValue } from "@g-ai/ui/settings";
 import type { GameLog, GameLogEntry, GameLogLine } from "../log/createGameLog.js";
 import { captureErrors, tapConsole, type CapturedError } from "./errorCapture.js";
 import { buildReport, type ReportParts } from "./report.js";

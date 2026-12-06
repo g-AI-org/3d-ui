@@ -1,5 +1,2 @@
-export * from "./types.js";
-export * from "./registry.js";
-export * from "./values.js";
-export { linkParameterGroup } from "./parameterGroup.js";
+export * from "@g-ai/ui/settings";
 export * from "./uiParameters.js";

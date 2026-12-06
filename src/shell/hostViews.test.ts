@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi } from "vitest";
-import { createSettingsView } from "./settingsView.js";
+import { createSettingsView } from "@g-ai/ui/controls";
 import { createReportView } from "./reportView.js";
 
 describe("host-owned Settings and report views", () => {

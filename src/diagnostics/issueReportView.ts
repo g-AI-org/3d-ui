@@ -1,4 +1,4 @@
-import { createIconButton } from "../shell/iconButton.js";
+import { createIconButton } from "@g-ai/ui/controls";
 import { issueReportZip, splitIssueReport, type IssueFile } from "./issueReport.js";
 
 export interface IssueReportViewOptions {

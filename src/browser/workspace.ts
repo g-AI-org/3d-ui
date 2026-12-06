@@ -1,11 +1,11 @@
-import type { SettingsStorage } from "../settings/registry.js";
+import type { SettingsStorage } from "@g-ai/ui/settings";
 import type { WindowWorkspaceState } from "../windowing/core/types.js";
 import {
   parseSavedWorkspace,
   SAVED_WORKSPACE_STORAGE_KEY,
   serializeWorkspace,
 } from "../windowing/core/workspacePersistence.js";
-import { readBrowserStorage } from "./storage.js";
+import { readBrowserStorage } from "@g-ai/ui/controls";
 
 export { SAVED_WORKSPACE_STORAGE_KEY };
 

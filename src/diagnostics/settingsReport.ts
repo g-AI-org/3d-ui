@@ -1,5 +1,5 @@
-import type { SettingsRegistry } from "../settings/registry.js";
-import { formatValue } from "../settings/values.js";
+import type { SettingsRegistry } from "@g-ai/ui/settings";
+import { formatValue } from "@g-ai/ui/settings";
 import type { ReportSetting } from "./report.js";
 /** A provenance as the report words it. */
 const FROM: Record<string, string> = { user: "saved on this device", url: "from the address", preset: "from a preset", host: "set by the app" };

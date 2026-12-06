@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { SETTINGS_STORAGE_KEY } from "../settings/registry.js";
+import { SETTINGS_STORAGE_KEY } from "@g-ai/ui/settings";
 import { TRAIL_KEY_PREFIX } from "../diagnostics/sessionTrail.js";
 import { browserRecovery } from "../../vite/index.mjs";
 import {

@@ -1,6 +1,6 @@
 import { memo, useCallback, useRef, useLayoutEffect, useState, useSyncExternalStore } from "react";
 import type { MeshInspectorPanelPort as MeshInspectorHandle, MeshInspectorPanelNode as MeshInspectorNode } from "./meshInspectorPorts.js";
-import { createHelpTooltip } from "./helpTooltip.js";
+import { createHelpTooltip } from "@g-ai/ui/controls";
 
 export interface MeshInspectorPanelProps {
   inspector: MeshInspectorHandle | null;

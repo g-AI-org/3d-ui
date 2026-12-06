@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { readdirSync, readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 
@@ -12,11 +13,16 @@ import { beforeAll, describe, expect, it } from "vitest";
  */
 
 const ROOT = path.join(import.meta.dirname, "..");
-const read = (file: string): string => readFileSync(path.join(ROOT, file), "utf8");
-const stylesheets = ["src", "assets"].flatMap(directory =>
-  readdirSync(path.join(ROOT, directory), { recursive: true, encoding: "utf8" })
-    .filter(file => file.endsWith(".css"))
-    .map(file => path.join(directory, file)));
+const read = (file: string): string => readFileSync(path.resolve(ROOT, file), "utf8");
+/** @g-ai/ui's shared control styles, which src/styles/ui.css imports first. */
+const SHARED_STYLES = path.dirname(createRequire(import.meta.url).resolve("@g-ai/ui/styles.css"));
+const stylesheets = [
+  ...["src", "assets"].flatMap(directory =>
+    readdirSync(path.join(ROOT, directory), { recursive: true, encoding: "utf8" })
+      .filter(file => file.endsWith(".css"))
+      .map(file => path.join(directory, file))),
+  ...readdirSync(SHARED_STYLES).filter(file => file.endsWith(".css")).map(file => path.join(SHARED_STYLES, file)),
+];
 
 /** UMN's maroons and golds, as hex or rgb. */
 const UMN_COLOR = /#7a0019|#5b0013|#900021|#ffcc33|#ffde7a|#e6b325|rgba?\(\s*122,\s*0,\s*25\b|rgba?\(\s*255,\s*204,\s*51\b|rgba?\(\s*230,\s*179,\s*37\b/i;
@@ -52,7 +58,7 @@ function withoutNot(selector: string): string {
 
 describe("UMN's colors", () => {
   it("are drawn only where a page names the UMN palette", () => {
-    expect(stylesheets).toEqual(expect.arrayContaining([path.join("src", "styles", "ui.css"), path.join("assets", "theme.css")]));
+    expect(stylesheets).toEqual(expect.arrayContaining([path.join(SHARED_STYLES, "ui.css"), path.join("src", "styles", "ui.css"), path.join("assets", "theme.css")]));
     const unscoped = stylesheets.flatMap(file => rules(read(file))
       .filter(({ body }) => UMN_COLOR.test(body))
       .flatMap(({ selector }) => selectors(selector).filter(one => !withoutNot(one).includes('[data-ui-theme="umn"]')).map(one => `${file}: ${one}`)));
@@ -65,8 +71,9 @@ describe("number fields in each palette", () => {
   const MAROON_FILL = "rgba(122, 0, 25, 0.35)", GOLD_FILL = "rgba(255, 204, 51, 0.45)";
 
   beforeAll(() => {
-    // The order a host loads them in: the palettes after the shared styles.
-    for (const css of [read("src/styles/ui.css").replace(/@import[^;]*;/g, ""), read("assets/theme.css")]) {
+    // The order a host loads them in: @g-ai/ui's controls, this package's styles, then the palettes.
+    const withoutImports = (css: string) => css.replace(/@import[^;]*;/g, "");
+    for (const css of [withoutImports(read(path.join(SHARED_STYLES, "ui.css"))), withoutImports(read("src/styles/ui.css")), read("assets/theme.css")]) {
       const style = document.createElement("style");
       style.textContent = css;
       document.head.append(style);

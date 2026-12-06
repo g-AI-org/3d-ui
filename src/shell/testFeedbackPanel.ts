@@ -1,7 +1,7 @@
 import { createTestFeedbackSession, readTestPlan, readTestPlanName, TEST_PLAN_ELEMENT_ID, validateTestPlan, type TestFeedbackOptions, type TestFeedbackSession, type TestOutcome } from "../diagnostics/testFeedback.js";
 import { redactIssueReport } from "../diagnostics/issueReport.js";
-import { createChoiceGroup, checkChoice } from "./choiceGroup.js";
-import { createHelpTooltip } from "./helpTooltip.js";
+import { createChoiceGroup, checkChoice } from "@g-ai/ui/controls";
+import { createHelpTooltip } from "@g-ai/ui/controls";
 
 export interface TestFeedbackPanel {
   element: HTMLElement;
