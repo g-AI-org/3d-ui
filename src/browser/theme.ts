@@ -74,6 +74,9 @@ export function createThemeController(settings: SettingsRegistry, ports: ThemePo
     const value = settings.get(id);
     return value === "light" || value === "auto" ? value : "dark";
   };
+  // A theme forced for a while, as by a shared session, is shown but is not the person's choice:
+  // the shared key keeps theirs, and is written again once nothing forces the theme.
+  const forced = (): boolean => settings.inspect(id).layers.forced !== undefined;
   const resolve = (choice: ThemeChoice): GlobeTheme => choice === "auto" ? (media?.matches ? "dark" : "light") : choice;
   const read = (): GlobeTheme => resolve(readChoice());
   const persist = (choice: ThemeChoice): void => {
@@ -91,7 +94,7 @@ export function createThemeController(settings: SettingsRegistry, ports: ThemePo
     return theme;
   };
   apply();
-  if (!saved && initial.layers.saved) persist(readChoice());
+  if (!saved && initial.layers.saved && !forced()) persist(readChoice());
   // Any change to the setting, not only to its value: choosing Auto while
   // the device's appearance is already the default leaves the value as it was,
   // and that choice is still shared.
@@ -100,7 +103,7 @@ export function createThemeController(settings: SettingsRegistry, ports: ThemePo
     if (disposed || !changed.has(id)) return;
     const choice = readChoice();
     const theme = apply();
-    if (!applyingSystem) {
+    if (!applyingSystem && !forced()) {
       if (choice !== "auto") followingSystem = false;
       persist(choice);
     }
@@ -113,7 +116,7 @@ export function createThemeController(settings: SettingsRegistry, ports: ThemePo
     if (theme === "light" || theme === "dark") {
       followingSystem = false;
       settings.set(id, theme);
-      persist(readChoice());
+      if (!forced()) persist(readChoice());
     }
   };
   const onStorage = (event: StorageEvent): void => {

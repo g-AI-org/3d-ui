@@ -104,6 +104,28 @@ describe("host theme instance and legacy record", () => {
     expect(settings.get("interface.theme")).toBe("dark");
     controller.dispose();
   });
+  it("shows a forced theme without keeping it as the person's choice, even across a reload", () => {
+    const storage = memoryStorage();
+    const settings = createSettingsRegistry({ storage }); settings.register(UI_PARAMETERS);
+    const root = document.createElement("section");
+    const controller = createThemeController(settings, { root, storage, mediaQuery: null, eventTarget: null });
+    controller.setTheme("dark");
+    const release = settings.force("interface.theme", "light", "Following a shared session");
+    expect(root.dataset.theme).toBe("light");
+    expect(storage.data.get(SHARED_THEME_STORAGE_KEY)).toBe("dark");
+    // Choosing while forced is kept, and shows once the force ends.
+    controller.setTheme("dark");
+    expect(storage.data.get(SHARED_THEME_STORAGE_KEY)).toBe("dark");
+    // A page loaded meanwhile starts from the person's own choice.
+    const reloaded = createSettingsRegistry({ storage }); reloaded.register(UI_PARAMETERS);
+    const again = createThemeController(reloaded, { root: document.createElement("section"), storage, mediaQuery: null, eventTarget: null });
+    expect(reloaded.inspect("interface.theme").layers.saved?.value).toBe("dark");
+    again.dispose();
+    release();
+    expect(root.dataset.theme).toBe("dark");
+    expect(storage.data.get(SHARED_THEME_STORAGE_KEY)).toBe("dark");
+    controller.dispose();
+  });
   it("seeds the shared key from existing saved settings and tolerates inaccessible storage", () => {
     const storage = memoryStorage();
     const settings = createSettingsRegistry({ storage }); settings.register(UI_PARAMETERS);
