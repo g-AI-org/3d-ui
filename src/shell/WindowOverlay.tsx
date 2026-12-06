@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { openOrSelectTabInWorkspace, closeTabInWorkspace, placeTabInWorkspace, setWorkspaceSlotCollapsed, setWorkspaceSlotSize, slotIdForOpenTab } from "../windowing/core/workspaceState.js";
 import { WorkspaceDockSlot } from "../windowing/react/WorkspaceDockSlot.js";
 import { useWindowWorkspace } from "../windowing/react/useWindowWorkspace.js";
-import type { WindowTabDefinition, WindowWorkspaceState, WindowSlotId } from "../windowing/core/types.js";
+import type { WindowSearchEntry, WindowTabDefinition, WindowWorkspaceState, WindowSlotId } from "../windowing/core/types.js";
 import type { SettingsStorage } from "../settings/registry.js";
 import { loadSavedWorkspace, saveWorkspace } from "../browser/workspace.js";
 import { browserOverlayGeometry, lowestSplitBand, publishSplitBand } from "../browser/overlay.js";
@@ -31,6 +31,8 @@ export interface WindowOverlaySurfaces<TabId extends string> {
 }
 export interface WindowOverlayProps<TabId extends string> {
   tabDefinitions: readonly WindowTabDefinition<TabId>[];
+  /** Search metadata for controls and text that are not tab definitions. */
+  searchEntries?: readonly WindowSearchEntry<TabId>[];
   renderTabContent(tabId: TabId): ReactNode;
   context: OverlayContextPolicy<TabId>;
   restorableTabs: ReadonlySet<TabId>;
@@ -97,7 +99,7 @@ function baseWorkspace<TabId extends string>(
   return { state: panelBack ? setWorkspaceSlotCollapsed(restored, opened.slotId, opened.collapsed) : restored, hidden: hidden.hidden };
 }
 
-export function WindowOverlay<TabId extends string>({ tabDefinitions: suppliedTabs, renderTabContent, context, restorableTabs, storage, geometry, logSize, layoutPort, onTabVisibility, overlayApiRef, onBeforeCloseTab, focus, presentation, surfaces, tabPicker = "tab", onTabPickerChange }: WindowOverlayProps<TabId>) {
+export function WindowOverlay<TabId extends string>({ tabDefinitions: suppliedTabs, searchEntries, renderTabContent, context, restorableTabs, storage, geometry, logSize, layoutPort, onTabVisibility, overlayApiRef, onBeforeCloseTab, focus, presentation, surfaces, tabPicker = "tab", onTabPickerChange }: WindowOverlayProps<TabId>) {
   // A second finger taps and scrolls the windows while the first holds a flight control.
   const secondaryTouchClick = useSecondaryTouchClick();
   const secondaryTouchScroll = useSecondaryTouchScroll();
@@ -405,6 +407,44 @@ export function WindowOverlay<TabId extends string>({ tabDefinitions: suppliedTa
     setFocusedSide(existing ?? slotId);
     focus?.onOpen?.(tabId);
   };
+  const selectSearchEntry = (entry: WindowSearchEntry<TabId>, slotId: WindowSlotId): void => {
+    const destination = slotIdForOpenTab(canonicalWorkspace(), entry.tabId) ?? slotId;
+    openInSlot(entry.tabId, slotId);
+    const searchTarget = entry.target;
+    if (!searchTarget) return;
+    const side = destination === "primary" ? "left" : "right";
+    window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+      const panel = [...(overlayRef.current?.querySelectorAll<HTMLElement>(".foss-earth-dock-panel") ?? [])]
+        .find(candidate => candidate.dataset.side === side);
+      if (!panel) return;
+      const section = [...panel.querySelectorAll<HTMLElement>("[data-section], [data-settings-section]")]
+        .find(candidate => candidate.dataset.section === entry.sectionId || candidate.dataset.settingsSection === entry.sectionId);
+      const disclosure = section?.closest("details");
+      if (disclosure) (disclosure as HTMLDetailsElement).open = true;
+      if (searchTarget.type === "parameter" && section) {
+        const parameterExists = [...section.querySelectorAll<HTMLElement>("[data-parameter]")]
+          .some(candidate => candidate.dataset.parameter === searchTarget.id);
+        if (!parameterExists) section.querySelector<HTMLInputElement>('input[name^="foss-earth-show-all"]')?.click();
+      }
+      window.requestAnimationFrame(() => {
+        const selector = searchTarget.type === "parameter" ? "[data-parameter]"
+          : searchTarget.type === "section" ? "[data-section], [data-settings-section]"
+            : "[data-search-target]";
+        const target = [...panel.querySelectorAll<HTMLElement>(selector)].find(candidate =>
+          candidate.dataset.parameter === searchTarget.id
+          || candidate.dataset.section === searchTarget.id
+          || candidate.dataset.settingsSection === searchTarget.id
+          || candidate.dataset.searchTarget === searchTarget.id) ?? section;
+        if (!target) return;
+        const focusable = target.matches("button, input, select, textarea, summary, [tabindex]")
+          ? target : target.querySelector<HTMLElement>("button, input, select, textarea, summary, [tabindex]") ?? target;
+        focusable.scrollIntoView?.({ block: "center", behavior: "smooth" });
+        focusable.focus({ preventScroll: true });
+        target.classList.add("foss-earth-search-target-highlight");
+        window.setTimeout(() => target.classList.remove("foss-earth-search-target-highlight"), 1800);
+      });
+    }));
+  };
   useLayoutEffect(() => {
     for (const [tabId, slotId] of [...pendingOpens.current]) {
       if (!tabDefinitions.some(tab => tab.id === tabId)) continue;
@@ -676,6 +716,7 @@ export function WindowOverlay<TabId extends string>({ tabDefinitions: suppliedTa
           onWorkspaceStateChange={updateWorkspace}
           onWidthChange={(width) => resizeWindow(slotId, width)}
           tabDefinitions={tabDefinitions}
+          searchEntries={searchEntries}
           getTabLabel={(tabId) => tabDefinitions.find((tab) => tab.id === tabId)?.label ?? tabId}
           renderTabIcon={tabIcon}
           renderTabContent={renderTabContent}
@@ -692,6 +733,7 @@ export function WindowOverlay<TabId extends string>({ tabDefinitions: suppliedTa
           }}
           strings={{ openPanelTabAriaLabel: `Open ${side} panel`, openPanelTabTitle: `Open ${side} panel` }}
           onBeforeCloseTab={beforeCloseTab}
+          onSelectSearchEntry={selectSearchEntry}
           menuContainer={overlayElement}
           menuBottom={geometry.menuBottom}
           onHoldPresentation={presentation ? setHoldAt : undefined}

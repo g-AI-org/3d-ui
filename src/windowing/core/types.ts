@@ -24,6 +24,18 @@ export interface WindowTabDefinition<TabId extends string> {
   icon?: WindowTabIcon;
 }
 
+/** Searchable UI text owned by a tab. Targets identify an existing control or section. */
+export interface WindowSearchEntry<TabId extends string> {
+  id: string;
+  tabId: TabId;
+  title: string;
+  section?: string;
+  sectionId?: string;
+  text?: string;
+  keywords?: readonly string[];
+  target?: { type: "parameter" | "section" | "search-target"; id: string };
+}
+
 export interface WindowSlotState<TabId extends string> {
   tabs: TabId[];
   activeTab: TabId | null;

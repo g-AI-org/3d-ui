@@ -408,6 +408,8 @@ html[data-world-edges="flush"] .foss-earth-workspace-slot-launcher-right {
 }
 
 .foss-earth-new-tab-grid {
+  flex: 1 0 100%;
+  min-width: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -436,6 +438,77 @@ html[data-world-edges="flush"] .foss-earth-workspace-slot-launcher-right {
 .foss-earth-new-tab-choice:focus-visible {
   outline: 2px solid rgba(56, 189, 248, 0.8);
   outline-offset: 1px;
+}
+
+.foss-earth-new-tab-search-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.foss-earth-new-tab-search {
+  flex: 1 0 100%;
+  min-width: 0;
+}
+
+.foss-earth-new-tab-search > input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  border-radius: 6px;
+  background: rgba(148, 163, 184, 0.12);
+  color: inherit;
+  font: inherit;
+}
+
+.foss-earth-new-tab-search-results {
+  display: grid;
+  gap: 3px;
+  max-height: min(45vh, 360px);
+  margin-top: 5px;
+  overflow: auto;
+}
+
+.foss-earth-new-tab-search-result {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.foss-earth-new-tab-search-result[aria-selected="true"],
+.foss-earth-new-tab-search-result:hover,
+.foss-earth-new-tab-search-result:focus-visible {
+  border-color: rgba(56, 189, 248, 0.5);
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.foss-earth-new-tab-search-result__context,
+.foss-earth-new-tab-search-result__text,
+.foss-earth-new-tab-search-empty {
+  color: inherit;
+  opacity: 0.75;
+  font-size: 0.88em;
+}
+
+.foss-earth-new-tab-search-empty {
+  margin: 8px 2px 2px;
+}
+
+.foss-earth-search-target-highlight {
+  outline: 2px solid rgba(56, 189, 248, 0.9) !important;
+  outline-offset: 3px;
+  border-radius: 4px;
+  transition: outline-color 0.25s ease;
 }
 
 /* A surface tab's body is drawn by the host through the panel, so the panel neither paints nor blurs behind it; its tab strip keeps the panel's backing. */

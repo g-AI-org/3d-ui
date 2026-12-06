@@ -11,6 +11,7 @@ import {
 } from "../core/workspaceState.js";
 import type {
   WindowSlotId,
+  WindowSearchEntry,
   WindowTabDefinition,
   WindowWorkspaceState,
 } from "../core/types.js";
@@ -72,6 +73,8 @@ export interface WorkspaceDockSlotProps<TabId extends string> {
   /** Lets a shell coordinate a width request with its other windows. */
   onWidthChange?: (width: number) => void;
   tabDefinitions: readonly WindowTabDefinition<TabId>[];
+  searchEntries?: readonly WindowSearchEntry<TabId>[];
+  onSelectSearchEntry?: (entry: WindowSearchEntry<TabId>, slotId: WindowSlotId) => void;
   getTabLabel: (tabId: TabId) => string;
   renderTabContent: (tabId: TabId) => ReactNode;
   width: number;
@@ -159,6 +162,8 @@ export function WorkspaceDockSlot<TabId extends string>(props: WorkspaceDockSlot
     joined = false,
     onActivate,
     rowLabel,
+    searchEntries,
+    onSelectSearchEntry,
   } = props;
 
   if (!visible) return null;
@@ -357,8 +362,11 @@ export function WorkspaceDockSlot<TabId extends string>(props: WorkspaceDockSlot
       {pickerSelected ? (
         <NewTabPicker
           availableTabs={availableTabs}
+          tabDefinitions={tabDefinitions}
+          searchEntries={searchEntries}
           getLabel={getTabLabel}
           onOpenTab={handleOpenTab}
+          onSelectSearchEntry={entry => onSelectSearchEntry?.(entry, slotId)}
           allTabsOpenText={strings?.allTabsOpenText}
           onTabPickerChange={onTabPickerChange}
         />
